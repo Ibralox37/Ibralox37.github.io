@@ -20,6 +20,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<!-- Sicherheit (30.12.2026, wie in den Spielen): Die Seite darf nur von hier, von jsdelivr (QR-Programm, mit
+     Fingerabdruck) und von Google Fonts etwas laden. Braucht sie eine neue fremde Adresse, muss sie hier rein. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://ibralox37.github.io data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 
 <title>VORIX – WE CREATE GAMES</title>
 <meta name="description" content="VORIX – WE CREATE GAMES. Alle Spiele von Ibralox37: Timer-Challange, Vorix Spotter, Jump over the Wall, Vorix Stack und Pancake Obby. Kostenlos spielen und mit QR-Code teilen.">
@@ -354,6 +358,9 @@ document.querySelectorAll('[data-installieren]').forEach(b => b.addEventListener
 // QR-Bibliothek laden und alle kleinen QR-Codes malen
 const s = document.createElement('script');
 s.src = QR_BIBLIOTHEK;
+// Fingerabdruck: Wird die Datei bei jsdelivr verändert, lädt der Browser sie nicht (neue Version = neu berechnen).
+s.integrity = 'sha384-8FWZA6BGMXhsfO+BLtrJK0We6gg5o1JyO8xQm6peWDEUs17ACA5ziE/NIAkl9z2k';
+s.crossOrigin = 'anonymous';
 s.onload = () => document.querySelectorAll('[data-url]').forEach(k => { const f = k.querySelector('.qr'); if (f) f.innerHTML = qrSvg(k.dataset.url); });
 s.onerror = () => document.querySelectorAll('.qr').forEach(f => { f.textContent = 'QR braucht Internet'; });
 document.head.appendChild(s);
